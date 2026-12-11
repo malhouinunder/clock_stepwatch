@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:components="clr-namespace:ClockApp.Views.Components"
+    x:Class="ClockApp.MainPage"
+    BackgroundColor="DarkCyan"
+    Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout
+        VerticalOptions="Center"
+        HorizontalOptions="Center"
+        Spacing="30"
+        Padding="20">
+
+        <Label
+            Text="Текущее время"
+            TextColor="White"
+            FontSize="18"
+            HorizontalOptions="Center" />
+
+        <components:ClockView
+            CurrentTime="{Binding CurrentTime}" />
+
+        <Label
+            Text="Секундомер"
+            TextColor="White"
+            FontSize="18"
+            HorizontalOptions="Center" />
+
+        <HorizontalStackLayout
+            Spacing="10"
+            HorizontalOptions="Center">
+
+            <components:StopwatchView
+                ElapsedTime="{Binding StopwatchTime}" />
+
+            <components:ClockView
+                CurrentTime="{Binding CurrentTime}" />
+
+        </HorizontalStackLayout>
+        
+
+        <HorizontalStackLayout
+            HorizontalOptions="Center"
+            Spacing="10">
+
+            <Button
+                BackgroundColor="#0891B2"
+                TextColor="White"
+                CornerRadius="12"
+                Text="Старт"
+                Command="{Binding StartStopwatchCommand}" />
+
+            <Button
+                BackgroundColor="#0891B2"
+                TextColor="White"
+                CornerRadius="12"
+                Text="Пауза"
+                Command="{Binding PauseStopwatchCommand}" />
+
+            <Button
+                BackgroundColor="#0891B2"
+                TextColor="White"
+                CornerRadius="12"
+                Text="Сброс"
+                Command="{Binding ResetStopwatchCommand}" />
+
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>
